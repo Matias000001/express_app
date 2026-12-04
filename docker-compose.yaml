@@ -4,12 +4,17 @@ services:
     ports:
       - "8085:8080"
     restart: always
+    labels:
+      - "com.centurylinklabs.watchtower.scope=express_app"
 
   watchtower:
     image: nickfedor/watchtower
     environment:
       - WATCHTOWER_POLL_INTERVAL=60
+      - WATCHTOWER_SCOPE=express_app
       - DOCKER_HOST=unix:///run/user/1379817/docker.sock
     volumes:
       - /run/user/1379817/docker.sock:/run/user/1379817/docker.sock
     container_name: watchtower
+    labels:
+      - "com.centurylinklabs.watchtower.scope=express_app"
