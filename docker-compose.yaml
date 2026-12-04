@@ -9,6 +9,7 @@ services:
     image: nickfedor/watchtower
     environment:
       - WATCHTOWER_POLL_INTERVAL=60
+      - DOCKER_HOST=unix:///run/user/1379817/docker.sock
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
+      - /run/user/1379817/docker.sock:/run/user/1379817/docker.sock
     container_name: watchtower
